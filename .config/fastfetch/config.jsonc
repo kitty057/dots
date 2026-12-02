@@ -1,0 +1,28 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "width": 10,
+    "source": "/home/k2b/lambda.txt"
+  },
+  "modules": [
+    "title",
+    "separator",
+    "os",
+    "host",
+    "bootmgr",
+    "kernel",
+    "initsystem",
+    "uptime",
+    "processes",
+    "packages",
+    "shell",
+    "display",
+    "wm",
+    "cpu",
+    "memory",
+    "disk",
+    "localip",
+    "dns"
+  ]
+}
