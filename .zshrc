@@ -8,23 +8,50 @@ SAVEHIST=32768
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
 export GDK_SCALE=2
+export SHELL=zsh
 export RANDOMNUMBER=0
 export JAVA_HOME=/usr/lib/jvm/java-25s-openjdk
 PROMPT='%B%F{#531eb7}[%n@%M %1~]%f%b '
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
+alias sthr="dbus-run-session start-hyprland"
 eval "$(dircolors -b)"
+export XDG_CURRENT_DESKTOP=hyprland
+export XDG_SESSION_DESKTOP=hyprland
 
 # binds
 bindkey '^[[1;5D' backward-word
 bindkey '^[[1;5C' forward-word
-# put this one at the bottom cuz autopair stole it lol
-# bindkey '^H' backward-kill-word
 
 # path
 export PATH="$PATH:$(find ~/.local/bin -mindepth 1 -maxdepth 1 -type d|tr '\n' ':')"
 
 # functions *starts sweating profusely*
+dfwp() {
+    hyprctl hyprpaper wallpaper "DP-5,/home/zero/walls/switch/wall2.png"
+}
+astolfowallpaper() { # i like girls, i swear!
+    hyprctl hyprpaper wallpaper "DP-5,/home/zero/walls/astolfo01.png"
+}
+editpowinternal() {
+    chown root:root /pow
+    chattr -i /pow
+    chmod +r /pow
+    nvim /pow
+    chmod -r /pow
+    chattr +i /pow
+}
+
+editpow() {
+    doas -u root sh -c 'chown root:root /pow && chattr -i /pow && chmod +r /pow && nvim /pow && chmod -r /pow && chattr +i /pow'
+}
+
+md() {
+    mullvad disconnect
+}
+mc() {
+    mullvad connect
+}
 confb() {
    rsync -avh ~/.config/ kitty@192.168.0.135:/home/kitty/k2b_config_backup
 }
@@ -218,7 +245,7 @@ eq() {
     exit
 }
 rewaybar() {
-    pkill -9 -f waybar
+    pkill -9 -x waybar
     waybar & disown
 }
 qw() {
