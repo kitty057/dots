@@ -289,7 +289,7 @@ ShellRoot {
                         color: root.colMuted
                     }
 
-                    Text {
+                    /*Text {
                         text: currentLayout
                         color: root.colFg
                         font.pixelSize: root.fontSize
@@ -306,14 +306,14 @@ ShellRoot {
                         Layout.leftMargin: 2
                         Layout.rightMargin: 8
                         color: root.colMuted
-                    }
+                    }*/
 
                     Text {
                         text: {
                             let title = mediaPlayer 
                                 ? (mediaPlayer.isPlaying ? "playing: " : "paused: ")+ mediaPlayer.trackArtist + " - " + mediaPlayer.trackTitle
                                 : "nothing playing"
-                                return title.length > 64 
+                                return title.length > 128
                                     ? title.substring(0, 64)
                                     : title
                         }
@@ -326,18 +326,6 @@ ShellRoot {
                         elide: Text.ElideRight
                         maximumLineCount: 1
                     }
-
-                    /* Text {
-                        text: mpris
-                        color: root.colPurple
-                        font.pixelSize: root.fontSize
-                        font.family: root.fontFamily
-                        font.bold: true
-                        Layout.fillWidth: true
-                        Layout.leftMargin: 8
-                        elide: Text.ElideRight
-                        maximumLineCount: 1
-                    } */
 
                     Text {
                         text: kernelVersion
@@ -366,7 +354,7 @@ ShellRoot {
                         Layout.rightMargin: 8
                     }
 
-                    Rectangle {
+                    /*Rectangle {
                         Layout.preferredWidth: 1
                         Layout.preferredHeight: 16
                         Layout.alignment: Qt.AlignVCenter
@@ -382,7 +370,7 @@ ShellRoot {
                         font.family: root.fontFamily
                         font.bold: true
                         Layout.rightMargin: 8
-                    }
+                    }*/
 
                     Rectangle {
                         Layout.preferredWidth: 1
@@ -393,8 +381,9 @@ ShellRoot {
                         color: root.colMuted
                     }
 
+
                     Text {
-                        text: "Vol: " + volumeLevel + "%"
+                        text: volumeLevel + "%"
                         color: root.colPurple
                         font.pixelSize: root.fontSize
                         font.family: root.fontFamily
