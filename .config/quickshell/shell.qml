@@ -27,7 +27,7 @@ ShellRoot {
     // System info properties
     property string kernelVersion: "Linux"
     property int cpuUsage: 0
-    property int memUsage: 0
+    property string memUsage: "0"
     property int diskUsage: 0
     property int volumeLevel: 0
     property string activeWindow: "Window"
@@ -40,7 +40,15 @@ ShellRoot {
     property var lastCpuIdle: 0
     property var lastCpuTotal: 0
 
-    // mpris
+    function formatThousands(value) {
+        var digits = Math.round(value).toString()
+        var result = ""
+        while (digits.length > 3) {
+            result = "," + digits.slice(-3) + result
+            digits = digits.slice(0, -3)
+        }
+        return digits + result
+    }
 
     // Kernel version
     Process {
@@ -97,7 +105,7 @@ ShellRoot {
                 var parts = data.trim().split(/\s+/)
                 var total = parseInt(parts[1]) || 1
                 var used = parseInt(parts[2]) || 0
-                memUsage = used/1024
+                memUsage = root.formatThousands(used/1024)
             }
         }
         Component.onCompleted: running = true
@@ -226,17 +234,12 @@ ShellRoot {
                     anchors.fill: parent
                     spacing: 0
 
-                    Item { width: 8 }
 
                     Rectangle {
-                        Layout.preferredWidth: 24
-                        Layout.preferredHeight: 24
+                        Layout.preferredWidth: 0
+                        Layout.preferredHeight: 0
                         color: "transparent"
 
-                        Image {
-                            anchors.fill: parent
-                            fillMode: Image.PreserveAspectFit
-                        }
                     }
 
                     Item { width: 8 }
@@ -355,7 +358,7 @@ ShellRoot {
                     }
 
                     Text {
-                        text: "Mem: " + memUsage + "/32768"
+                        text: "Mem: " + memUsage + "/32,768"
                         color: root.colCyan
                         font.pixelSize: root.fontSize
                         font.family: root.fontFamily
@@ -410,7 +413,7 @@ ShellRoot {
 
                     Text {
                         id: clockText
-                        text: Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
+                        text: Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm:ss")
                         color: root.colCyan
                         font.pixelSize: root.fontSize
                         font.family: root.fontFamily
@@ -421,7 +424,7 @@ ShellRoot {
                             interval: 1000
                             running: true
                             repeat: true
-                            onTriggered: clockText.text = Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm")
+                            onTriggered: clockText.text = Qt.formatDateTime(new Date(), "ddd, MMM dd - HH:mm:ss")
                         }
                     }
 
