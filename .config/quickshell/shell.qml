@@ -1,4 +1,11 @@
 // thanks Tony for the quickshell bar template!!!
+// if you're not Tony and you're reading this,
+// go support him, he's amazing,
+// i installed Gentoo because of him.
+// https://youtube.com/@tony-btw/
+// https://github.com/tonybanters/
+// https://tonybtw.com/
+// https://ko-fi/tonybtw/
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Io
